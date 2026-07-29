@@ -1,10 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
+interface HealthData {
+  status: string;
+  message: string;
+}
 
 export default function Home() {
-  const [backendData, setBackendData] = useState(null);
-
+  const [backendData, setBackendData] = useState<HealthData | null>(null);
   useEffect(() => {
     fetch("http://localhost:8000/api/health")
       .then((res) => res.json())
